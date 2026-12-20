@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     metadataBase: new URL("https://katera.example"), // замініть на свій домен
     title: t.meta.title,
     description: t.meta.description,
-    alternates: { languages: { en: "/en", ru: "/ru" } },
+    alternates: { languages: { en: "/en", uk: "/uk" } },
     openGraph: { title: t.meta.title, description: t.meta.description, images: ["/og.jpg"], type: "website" },
   };
 }

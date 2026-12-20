@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { locales, type Locale, type Dict } from "@/lib/i18n";
+import { localeLabels, locales, type Locale, type Dict } from "@/lib/i18n";
 
 export default function Header({ lang, t }: { lang: Locale; t: Pick<Dict, "header" | "nav"> }) {
   const pathname = usePathname() || `/${lang}`;
@@ -12,8 +12,8 @@ export default function Header({ lang, t }: { lang: Locale; t: Pick<Dict, "heade
   // закриваємо меню при переході на іншу сторінку
   useEffect(() => setOpen(false), [pathname]);
 
-  // той самий шлях, але з іншою мовою: /en/contact -> /ru/contact
-  const swap = (l: Locale) => pathname.replace(/^\/(en|ru)(?=\/|$)/, `/${l}`);
+  // той самий шлях, але з іншою мовою: /en/contact -> /uk/contact
+  const swap = (l: Locale) => pathname.replace(new RegExp(`^/(${locales.join("|")})(?=/|$)`), `/${l}`);
 
   return (
     <header className="site-header">
@@ -33,7 +33,7 @@ export default function Header({ lang, t }: { lang: Locale; t: Pick<Dict, "heade
                 aria-current={l === lang ? "true" : undefined}
                 className={l === lang ? "is-active" : undefined}
               >
-                {l.toUpperCase()}
+                {localeLabels[l]}
               </Link>
             </span>
           ))}
